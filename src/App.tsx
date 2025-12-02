@@ -1,10 +1,15 @@
-import { useState } from "react";
-import type { Bookmark } from "./types/Bookmark";
+import { useEffect, useState } from "react";
 import BookmarkForm from "./components/BookmarkForm";
 import BookmarkList from "./components/BookmarkList";
+import type { Bookmark } from "./types/Bookmark";
+import { loadBookmarks, saveBookmarks } from "./utils/storage";
 
 const App = () => {
-  const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
+  const [bookmarks, setBookmarks] = useState<Bookmark[]>(() => loadBookmarks());
+
+  useEffect(() => {
+    saveBookmarks(bookmarks);
+  }, [bookmarks]);
 
   const handleAddBookmark = (bookmark: Bookmark) => {
     setBookmarks((prev) => [...prev, bookmark]);
