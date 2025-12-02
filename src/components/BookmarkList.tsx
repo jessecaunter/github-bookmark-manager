@@ -16,7 +16,7 @@ const BookmarkList = ({ bookmarks, onRemove }: BookmarkListProps) => {
   }
 
   return (
-    <div className="flex flex-col gap-4 mt-6">
+    <div className="grid gap-6 mt-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {bookmarks.map((bookmark) => (
         <BookmarkCard
           key={bookmark.id}

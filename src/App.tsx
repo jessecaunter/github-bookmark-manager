@@ -33,17 +33,20 @@ const App = () => {
   });
 
   return (
-    <div className="max-w-2xl mx-auto py-10 px-4">
+    <div className="max-w-4xl mx-auto py-10 px-4">
       <h1 className="text-3xl font-bold mb-6">GitHub Bookmark Manager</h1>
 
-      <BookmarkForm
-        existingIds={bookmarks.map((b) => b.id)}
-        onAddBookmark={handleAddBookmark}
-      />
+      <div className="mb-8">
+        <BookmarkForm
+          existingIds={bookmarks.map((b) => b.id)}
+          onAddBookmark={handleAddBookmark}
+        />
+      </div>
 
-      <SearchBar value={searchQuery} onChange={setSearchQuery} />
-
-      <BookmarkList bookmarks={filteredBookmarks} onRemove={handleRemove} />
+      <div className="bg-gray-50 p-6 rounded-xl shadow-sm">
+        <SearchBar value={searchQuery} onChange={setSearchQuery} />
+        <BookmarkList bookmarks={filteredBookmarks} onRemove={handleRemove} />
+      </div>
     </div>
   );
 };

@@ -33,7 +33,7 @@ const BookmarkCard = ({ bookmark, onRemove }: BookmarkCardProps) => {
         <p className="text-gray-700 text-sm">{bookmark.description}</p>
       )}
 
-      <div className="flex gap-4 text-sm text-gray-600">
+      <div className="flex flex-col gap-2 text-sm text-gray-600">
         <span>⭐ {bookmark.stars.toLocaleString()}</span>
 
         {bookmark.language && (
