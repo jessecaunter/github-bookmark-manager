@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Bookmark } from "./types/Bookmark";
 import BookmarkForm from "./components/BookmarkForm";
+import BookmarkList from "./components/BookmarkList";
 
 const App = () => {
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
@@ -18,12 +19,7 @@ const App = () => {
         onAddBookmark={handleAddBookmark}
       />
 
-      {/* Temporary output for testing until BookmarkList exists */}
-      <div className="mt-6">
-        <pre className="bg-gray-100 p-4 rounded-lg text-sm">
-          {JSON.stringify(bookmarks, null, 2)}
-        </pre>
-      </div>
+      <BookmarkList bookmarks={bookmarks} />
     </div>
   );
 };
