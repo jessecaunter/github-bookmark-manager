@@ -2,9 +2,10 @@ import type { Bookmark } from "../types/Bookmark";
 
 type BookmarkCardProps = {
   bookmark: Bookmark;
+  onRemove: (id: string) => void;
 };
 
-const BookmarkCard = ({ bookmark }: BookmarkCardProps) => {
+const BookmarkCard = ({ bookmark, onRemove }: BookmarkCardProps) => {
   return (
     <div className="p-4 bg-white rounded-xl shadow-sm border border-gray-200 flex flex-col gap-2">
       <div className="flex justify-between items-start">
@@ -19,6 +20,13 @@ const BookmarkCard = ({ bookmark }: BookmarkCardProps) => {
           </a>
           <p className="text-sm text-gray-500">{bookmark.id}</p>
         </div>
+
+        <button
+          onClick={() => onRemove(bookmark.id)}
+          className="text-red-600 text-sm font-medium hover:underline"
+        >
+          Remove
+        </button>
       </div>
 
       {bookmark.description && (
